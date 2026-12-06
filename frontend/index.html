@@ -1,0 +1,81 @@
+﻿<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="semak-api-base" content="" />
+    <title>SemakDulu | Verify before you pay</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+  <aside class="sidebar" id="workspace-sidebar">
+      <a class="brand" href="#dashboard"
+        ><span class="brand-mark" aria-hidden="true">✓</span
+        ><span>SemakDulu<small>Verify before you pay</small></span></a
+      >
+      <nav aria-label="Workspace">
+        <a href="#dashboard"><span aria-hidden="true">◫</span> Overview</a>
+        <a href="#invoices"><span aria-hidden="true">▤</span> Invoices</a>
+        <a href="#changes"
+          ><span aria-hidden="true">◇</span> Bank account changes</a
+        >
+        <a href="#emails"><span aria-hidden="true">✉</span> Supplier emails</a>
+        <a href="#vendors"><span aria-hidden="true">▥</span> Suppliers</a>
+        <a href="#payments"
+          ><span aria-hidden="true">▣</span> Approved payments</a
+        >
+        <a href="#audit"><span aria-hidden="true">◷</span> Activity log</a>
+      </nav>
+      <p class="sidebar-foot">Demo workspace</p>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+      <div class="workspace-heading">
+        <button id="sidebar-toggle" class="secondary" type="button" aria-controls="workspace-sidebar" aria-expanded="true" aria-label="Close sidebar" title="Close sidebar">
+          <span class="sidebar-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <span>Payment workspace</span>
+      </div>
+        <div class="account">
+          <span id="identity">Signed out</span
+          ><button id="account" class="secondary">Sign in</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <p id="notice" role="status" hidden></p>
+        <section
+          id="content"
+          aria-label="Current view"
+          aria-busy="true"
+        ></section>
+      </main>
+    </div>
+    <dialog id="sign-in" aria-labelledby="sign-in-title">
+      <form id="login">
+        <h2 id="sign-in-title">Sign in</h2>
+        <p id="sign-in-help">
+          Use the demo account issued to your accounts clerk or business owner.
+        </p>
+        <label
+          >Username<input name="username" autocomplete="username" required
+        /></label>
+        <label
+          >Password<input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <p id="login-error" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="secondary" id="cancel">Cancel</button
+          ><button type="submit">Sign in</button>
+        </div>
+      </form>
+      <button type="button" class="secondary" id="logout" hidden>
+        Sign out
+      </button>
+    </dialog>
+  </body>
+</html>
